@@ -1,4 +1,4 @@
-<h2><span data-i18n="usage_stats.usage_stats"></span></h2>
+<h2 data-i18n="usage_stats.usage_stats"></h2>
 <div id="usage_stats-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 
 <script>

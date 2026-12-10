@@ -1,4 +1,4 @@
-<h2><span data-i18n="usage_stats.processes"></span></h2>
+<h2 data-i18n="usage_stats.processes"></h2>
 
 <div id="processes-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 <div id="processes"></div>

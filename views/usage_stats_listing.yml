@@ -1,4 +1,4 @@
-i18n_title: usage_stats.usage_stats
+i18n_title: usage_stats.usage_stats_report
 js_link: module/usage_stats/js/usage_stats
 not_null_column: usage_stats.timestamp
 row_class: usage_stats.cpu_idle

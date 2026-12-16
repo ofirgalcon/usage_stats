@@ -42,8 +42,8 @@ var format_usage_stats_thermal_pressure = function(colNumber, row){
     var col = $('td:eq('+colNumber+')', row),
         colvar = col.text().trim();
     var thermalLower = colvar.toLowerCase();
-    var labelClass = 'label-default';  // Default: Unknown = grey
-    
+    var labelClass = null;
+
     if (thermalLower === 'nominal') {
         labelClass = 'label-success';  // Nominal = green
     } else if (thermalLower === 'moderate') {
@@ -53,8 +53,12 @@ var format_usage_stats_thermal_pressure = function(colNumber, row){
     } else if (thermalLower === 'critical') {
         labelClass = 'label-danger';   // Critical = red
     }
-    
-    col.html('<span class="label ' + labelClass + '">' + colvar + '</span>')
+
+    if (labelClass) {
+        col.html('<span class="label ' + labelClass + '">' + colvar + '</span>');
+    } else {
+        col.text(colvar);
+    }
 }
 
 var format_usage_stats_byte_rate = function(colNumber, row){

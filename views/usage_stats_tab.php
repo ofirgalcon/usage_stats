@@ -197,8 +197,8 @@ $(document).on('appReady', function(e, lang) {
                     boot_rows = boot_rows
 
                 } else if (prop == 'thermal_pressure'){
-                    // Thermal Pressure with colored label
-                    var thermalClass = 'label-default';  // Default: Unknown = grey
+                    // Thermal Pressure with colored label for known severities; plain text otherwise
+                    var thermalClass = null;
                     var thermalLower = String(d[prop]).toLowerCase();
                     if (thermalLower === 'nominal') {
                         thermalClass = 'label-success';  // Nominal = green
@@ -209,7 +209,10 @@ $(document).on('appReady', function(e, lang) {
                     } else if (thermalLower === 'critical') {
                         thermalClass = 'label-danger';   // Critical = red
                     }
-                    boot_rows = boot_rows + '<tr><th>'+t('usage_stats.'+prop)+'</th><td><span class="label ' + thermalClass + '">'+esc(d[prop])+'</span></td></tr>';
+                    var thermalCell = thermalClass
+                        ? '<span class="label ' + thermalClass + '">'+esc(d[prop])+'</span>'
+                        : esc(d[prop]);
+                    boot_rows = boot_rows + '<tr><th>'+t('usage_stats.'+prop)+'</th><td>'+thermalCell+'</td></tr>';
                 } else if (prop == 'kern_bootargs'){
                     boot_rows = boot_rows + '<tr><th>'+t('usage_stats.'+prop)+'</th><td>'+esc(d[prop])+'</td></tr>';
                 } else if (prop == 'timestamp'){

@@ -45,9 +45,9 @@ $(document).on('appReady', function () {
 
         var tbody = $('<tbody>');
 
-        // Thermal Pressure with colored label
+        // Thermal Pressure with colored label for known severities; plain text otherwise
         if (data.thermal_pressure) {
-            var thermalClass = 'label-default'; // Default: Unknown = grey
+            var thermalClass = null;
             var thermalLower = data.thermal_pressure.toLowerCase();
             if (thermalLower === 'nominal') {
                 thermalClass = 'label-success';  // Nominal = green
@@ -58,10 +58,13 @@ $(document).on('appReady', function () {
             } else if (thermalLower === 'critical') {
                 thermalClass = 'label-danger';   // Critical = red
             }
+            var thermalCell = thermalClass
+                ? $('<span>').addClass('label ' + thermalClass).text(data.thermal_pressure)
+                : document.createTextNode(data.thermal_pressure);
             tbody.append(
                 $('<tr>')
                     .append($('<th>').text(i18n.t('usage_stats.thermal_pressure')))
-                    .append($('<td>').html('<span class="label ' + thermalClass + '">' + data.thermal_pressure + '</span>'))
+                    .append($('<td>').append(thermalCell))
             );
         }
 

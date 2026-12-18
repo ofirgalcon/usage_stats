@@ -3,14 +3,7 @@
 
 <script>
 $(document).on('appReady', function(e, lang) {
-    // Only show when sysmetrics is an active module (client tab present).
-    if ($('.client-tabs a[href="#sysmetrics-tab"]').length) {
-        $('#sysmetrics_btn').show();
-        var $sysmetricsLink = $('#usage_stats-sysmetrics');
-        if ($sysmetricsLink.data('bs.tooltip')) {
-            $sysmetricsLink.tooltip('destroy');
-        }
-        $sysmetricsLink.tooltip({
+$sysmetricsLink.tooltip({
             placement: 'top',
             container: 'body',
             trigger: 'hover'
